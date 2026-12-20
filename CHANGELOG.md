@@ -6,6 +6,8 @@ All notable changes to `skmem` are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-20
+
 ### Fixed
 
 - Search now collapses promotion pairs before the tier cap, as Python's `finish_page` does
@@ -18,6 +20,8 @@ All notable changes to `skmem` are documented here. The format follows
   `collapsed`. The fusion golden gains 40 promotion-chain pipeline cases from the real
   `MemoryStore.search` (chains up to three layers, plus chunks, closed copies, explicit non-promotion
   relations and orphans that must not collapse); the original cases are unchanged.
+
+## [0.1.0] - 2026-12-17
 
 ### Added
 
