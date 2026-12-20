@@ -477,6 +477,11 @@ def test_releases_gil_flag():
     assert skmem_core.RELEASES_GIL is True
 
 
+def test_finishes_page_flag():
+    # skmemory asks a FINISHES_PAGE engine for the page size instead of 3 * limit
+    assert skmem_core.FINISHES_PAGE is True
+
+
 def test_search_does_not_hold_the_gil(home):
     """Another Python thread keeps running while a search runs (SKMEM-R-11).
 
