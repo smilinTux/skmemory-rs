@@ -21,6 +21,7 @@ pub mod model;
 pub mod pg;
 mod printable_table;
 pub mod procedures;
+pub mod promoted_pairs;
 pub mod pyjson;
 pub mod pytime;
 pub mod query_sanitizer;

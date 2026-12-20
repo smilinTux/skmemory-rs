@@ -6,6 +6,19 @@ All notable changes to `skmem` are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Search now collapses promotion pairs before the tier cap, as Python's `finish_page` does
+  (`src/promoted_pairs.rs`, a port of `collapse_promoted_pairs` and `parent_relation_of`). Without it a
+  Python caller had to ask for `3 * limit` and collapse afterwards, which tripled the pool again inside
+  `search`: the rare-term reranker scored a 45-row pool where Python scores 25, and the cap ran before
+  the collapse. On a 223-query read-only replay of a real store every arm list matched Python, yet 20
+  queries got a different top 5 for that reason alone. The Python module now exports
+  `FINISHES_PAGE = True` so skmemory can ask for the page size it wants. `SearchTrace` gains
+  `collapsed`. The fusion golden gains 40 promotion-chain pipeline cases from the real
+  `MemoryStore.search` (chains up to three layers, plus chunks, closed copies, explicit non-promotion
+  relations and orphans that must not collapse); the original cases are unchanged.
+
 ### Added
 
 - Hot-path CLI (SKMEM-R-10): `skmem search` (`--as-of`, `--layer`, `--tags`, `--json`), `recall`/`show`,

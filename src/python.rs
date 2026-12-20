@@ -1102,5 +1102,10 @@ fn skmem_core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // background thread without stalling the interpreter. Shadow-read parity
     // (skmemory SKMEM-R-11) refuses to run against a module without this.
     m.add("RELEASES_GIL", true)?;
+    // `search` and `search_report` return the finished page: promotion pairs are
+    // collapsed before the tier cap, as Python's `finish_page` does. A caller may
+    // ask for the page size it wants; without this flag it must over-fetch and
+    // collapse itself.
+    m.add("FINISHES_PAGE", true)?;
     Ok(())
 }
