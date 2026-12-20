@@ -16,8 +16,6 @@
 //! What is deliberately not ported (all comparison-only or inert here):
 //! * the `reimpl_fusion` column (`fusion_bench`'s offline reimplementation, not
 //!   gated in Python either);
-//! * the full `parse_time_window` (see [`time_window`]: a subset that is
-//!   checked against Python on every fixture query);
 //! * the graph arm, which `SKMEMORY_GRAPH_ARM` leaves OFF by default, so the
 //!   Python candidate never runs it either.
 //!
@@ -40,6 +38,8 @@ use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
+
+mod temporal;
 
 /// Recall cut-off.
 pub const K: usize = 5;
@@ -311,8 +311,14 @@ fn num_word(w: &str) -> Option<i64> {
     if w == "a" || w == "an" {
         return Some(1);
     }
-    if !w.is_empty() && w.len() <= 3 && w.bytes().all(|b| b.is_ascii_digit()) {
-        return w.parse().ok();
+    // `\d{1,3}` (any Nd digit, as Python's `\d`), read the way `int()` reads it.
+    if (1..=3).contains(&w.chars().count()) {
+        if let Some(n) = w
+            .chars()
+            .try_fold(0, |acc, c| Some(acc * 10 + temporal::py_decimal(c)?))
+        {
+            return Some(n);
+        }
     }
     WORDS.iter().position(|x| *x == w).map(|i| i as i64 + 1)
 }
@@ -326,20 +332,6 @@ fn unit_of(w: &str) -> Option<&'static str> {
     }
 }
 
-const MONTHS: [&str; 12] = [
-    "january",
-    "february",
-    "march",
-    "april",
-    "may",
-    "june",
-    "july",
-    "august",
-    "september",
-    "october",
-    "november",
-    "december",
-];
 const WEEKDAYS: [&str; 7] = [
     "monday",
     "tuesday",
@@ -348,9 +340,6 @@ const WEEKDAYS: [&str; 7] = [
     "friday",
     "saturday",
     "sunday",
-];
-const DATE_CUES: [&str; 10] = [
-    "in", "during", "since", "until", "till", "before", "after", "from", "on", "by",
 ];
 
 /// A `\w+` run of the casefolded query with its byte span (Python's `\b` view).
@@ -413,38 +402,44 @@ fn unit_tok(w: &str) -> Option<&'static str> {
     unit_of(w)
 }
 
-fn has_iso_shape(text: &str) -> bool {
-    let b = text.as_bytes();
-    b.windows(7).any(|w| {
-        w[..4].iter().all(u8::is_ascii_digit)
-            && w[4] == b'-'
-            && w[5..].iter().all(u8::is_ascii_digit)
-    })
-}
-
 /// The window the temporal arm derives from `query`, as `(created_after,
 /// created_before)` UTC strings, or `None` when the arm abstains.
 ///
 /// CONTRACT: the answer is exactly Python's `parse_time_window(strict=True)`
 /// (`now` the same instant, UTC) or `None`; it is never a different window.
 /// `tests/temporal_parity.rs` holds that to zero wrong windows over a few
-/// thousand Python-generated cases. It is a SUBSET: it answers the relative
-/// phrases (`yesterday`, `today`, `N day|week|month(s) ago`, `last|past N ...`,
-/// `the past month` with Python's lookahead, `last <weekday>`, `this|last week`,
-/// `this|last month`, in Python's regex order) and a lone, unambiguous month
-/// name directly after a time preposition. It abstains whenever the query has
-/// an ISO-shaped date, a non-ASCII digit, or (for the calendar branch) any digit
-/// or a second month word, because Python's precedence there is not mirrored.
+/// thousand Python-generated cases. It ports Python's whole precedence: the
+/// date cue gate (`_has_date_cue`), ISO days and months, the relative phrases
+/// (`yesterday`, `today`, `N day|week|month(s) ago`, `last|past N ...`, `the
+/// past month` with Python's lookahead, `last <weekday>`, `this|last week`,
+/// `this|last month`, in Python's regex order), `_month_match` (month names
+/// with a day or year, `may` and `march`) and the bare year, all over Python's
+/// exact casefold and with Python's Unicode `\d`. It abstains only when the
+/// `may`/`march` capital test lands on a non-ASCII character of the query.
 pub fn time_window(query: &str, now_secs: i64) -> Option<(String, String)> {
     if query.is_empty() {
         return None;
     }
-    let text = casefold(query);
-    if text.chars().any(|c| !c.is_ascii() && c.is_numeric()) || has_iso_shape(&text) {
-        return None;
+    // Exactly Python's `query.casefold()` (the crate's `casefold` is close, not exact).
+    let text = temporal::py_casefold(query);
+    let qc: Vec<char> = query.chars().collect();
+    let tc: Vec<char> = text.chars().collect();
+    // Calendar forms need a cue under strict; relative phrases never do.
+    let dated_ok = temporal::has_date_cue(&qc, &tc);
+    let today = now_secs.div_euclid(86_400);
+    if dated_ok {
+        if let Some((y, m, d)) = temporal::iso_day(&tc) {
+            // An impossible day (2026-02-30) is a ValueError, and Python returns None.
+            return (d <= days_in_month(y, m)).then(|| {
+                let day = days_from_civil(y, m, d);
+                span(day, day + 1)
+            });
+        }
+        if let Some((y, m)) = temporal::iso_month(&tc) {
+            return Some(month_bounds(y, m));
+        }
     }
     let toks = word_tokens(&text);
-    let today = now_secs.div_euclid(86_400);
     let (ty, tm, _) = civil_from_days(today);
     let any = |w: &str| toks.iter().any(|t| t.t == w);
     if any("yesterday") {
@@ -561,72 +556,24 @@ pub fn time_window(query: &str, now_secs: i64) -> Option<(String, String)> {
             return Some(month_bounds(y, m));
         }
     }
-    // Calendar branch: only a LONE month word, no digit anywhere, right after a cue.
-    if text.bytes().any(|b| b.is_ascii_digit()) {
+    if !dated_ok {
         return None;
     }
-    let letter_runs: Vec<&str> = text
-        .split(|c: char| !c.is_ascii_lowercase())
-        .filter(|w| !w.is_empty())
-        .collect();
-    if letter_runs
-        .iter()
-        .filter(|w| MONTH_KEYS.contains(w))
-        .count()
-        != 1
-    {
-        return None;
+    let hit = temporal::month_match(&qc, &tc).ok()?;
+    let year_match = temporal::year_search(&tc);
+    if let Some((month, day, year)) = hit {
+        // No year given: the most recent occurrence that is not in the future.
+        let year = year
+            .or(year_match)
+            .unwrap_or(if month <= tm { ty } else { ty - 1 });
+        if let Some(d) = day.filter(|d| (1..=days_in_month(year, month)).contains(d)) {
+            let day = days_from_civil(year, month, d);
+            return Some(span(day, day + 1));
+        }
+        return Some(month_bounds(year, month));
     }
-    for i in 0..toks.len() {
-        if !DATE_CUES.contains(&toks[i].t) {
-            continue;
-        }
-        let mut j = i + 1;
-        if j >= toks.len() || !gap(&text, &toks[i], &toks[j]) {
-            continue;
-        }
-        if toks[j].t == "the" && j + 1 < toks.len() && gap(&text, &toks[j], &toks[j + 1]) {
-            j += 1;
-        }
-        if let Some(m) = MONTHS.iter().position(|x| *x == toks[j].t) {
-            let month = m as i64 + 1;
-            if month == 3 || month == 5 {
-                continue;
-            }
-            let year = if month <= tm { ty } else { ty - 1 };
-            return Some(month_bounds(year, month));
-        }
-    }
-    None
+    year_match.map(|y| span(days_from_civil(y, 1, 1), days_from_civil(y + 1, 1, 1)))
 }
-
-/// Every key of Python's `_MONTHS` (full names and abbreviations).
-const MONTH_KEYS: [&str; 24] = [
-    "january",
-    "february",
-    "march",
-    "april",
-    "may",
-    "june",
-    "july",
-    "august",
-    "september",
-    "october",
-    "november",
-    "december",
-    "jan",
-    "feb",
-    "mar",
-    "apr",
-    "jun",
-    "jul",
-    "aug",
-    "sep",
-    "sept",
-    "oct",
-    "nov",
-    "dec",
-];
 
 fn days_in_month(y: i64, m: i64) -> i64 {
     let (ny, nm) = shift_month(y, m, 1);

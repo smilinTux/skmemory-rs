@@ -29,6 +29,7 @@ pub mod rerank;
 pub mod search;
 pub mod snapshot;
 mod sys;
+mod temporal_tables;
 pub mod tiers;
 mod util;
 pub mod validity;

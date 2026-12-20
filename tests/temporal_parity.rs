@@ -2,7 +2,8 @@
 //!
 //! `tests/golden/temporal_windows.json` is written by `gen_temporal_windows.py` (thousands of
 //! queries over every phrase family). The contract: Rust returns EXACTLY Python's window or
-//! abstains. A different window is a bug; an abstain where Python answers is allowed (and counted).
+//! abstains. A different window is a bug; an abstain where Python answers is allowed, counted, and
+//! held to a ratchet so a regression that quietly abstains more also fails.
 
 use serde_json::Value;
 use skmem::bench::time_window;
@@ -49,9 +50,11 @@ fn never_a_wrong_window() {
             .collect::<Vec<_>>()
             .join("\n")
     );
+    // Ratchet: the port answers every query Python answers in this golden. More abstaining is a
+    // regression; regenerating the golden may change these numbers (update them with it).
     assert!(
-        exact * 4 > rows.len(),
-        "answers too rarely: only {exact} exact of {}",
-        rows.len()
+        abstain == 0 && exact >= 4747,
+        "answers less often than it did: {exact} exact (want >= 4747), {abstain} abstained \
+         where Python answers (want 0)"
     );
 }
