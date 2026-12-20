@@ -480,6 +480,10 @@ def mk_memory(d):
     meta = {}
     if d.get("superseded_by_id"):
         meta["superseded_by"] = {"id": d["superseded_by_id"]}
+    if d.get("parent_relation"):
+        meta["parent_relation"] = d["parent_relation"]
+    if d.get("decomposition_parent"):
+        meta["decomposition"] = {"parent_id": d["decomposition_parent"]}
     kw = dict(
         id=d["id"],
         title=d.get("title") or d["id"],
@@ -499,6 +503,8 @@ def mk_memory(d):
         kw["valid_to"] = d["valid_to"]
     if d.get("supersedes_id"):
         kw["supersedes_id"] = d["supersedes_id"]
+    if d.get("parent_id"):
+        kw["parent_id"] = d["parent_id"]
     return Memory(**kw)
 
 
@@ -972,7 +978,96 @@ def pipeline_cases():
         got = pipeline_case(case, stats)
         if got is not None:
             out.append(got)
+    out.extend(promoted_pipeline_cases(stats))
     return out, stats
+
+
+_UP = {"short-term": "mid-term", "mid-term": "long-term"}
+
+
+def promoted_pipeline_cases(stats):
+    """Pipeline cases with promotion chains on the page (``finish_page`` collapse).
+
+    Promotion copies a memory one layer up with ``parent_id`` set, so both copies
+    match the same query. ``MemoryStore.search`` collapses each open chain to one
+    slot BEFORE the tier cap. Own RNG, appended after the original cases, so those
+    stay byte-identical. Also plants the look-alikes that must NOT collapse: a
+    chunk (decomposition parent), a closed copy, an explicit non-promotion
+    relation, and a copy whose source is not on the page.
+    """
+    rng = random.Random(515151)
+    out = []
+    for n in range(40):
+        nd = rng.randint(8, 18)
+        idents = rng.sample(IDENTS[:5], 2)
+        docs = [rand_doc(rng, i, None, idents) for i in range(nd)]
+        for d in docs:
+            d["layer"] = rng.choice(["short-term", "short-term", "mid-term"])
+        nxt = nd
+        for _ in range(rng.randint(1, 4)):
+            src = rng.choice([d for d in docs if d["layer"] in _UP and not d.get("parent_id")])
+            chain = [src]
+            for _ in range(rng.choice([1, 1, 2])):
+                top = chain[-1]
+                if top["layer"] not in _UP:
+                    break
+                cp = dict(top, id=f"m-{nxt:02d}", layer=_UP[top["layer"]], parent_id=top["id"])
+                cp.pop("valid_to", None)
+                cp.pop("supersedes_id", None)
+                cp.pop("superseded_by_id", None)
+                if rng.random() < 0.3:
+                    cp["parent_relation"] = "promoted_from"
+                nxt += 1
+                docs.append(cp)
+                chain.append(cp)
+        # look-alikes that must not collapse
+        for kind in rng.sample(["chunk", "closed", "explicit", "orphan"], rng.randint(1, 3)):
+            base = rng.choice(docs[:nd])
+            d = dict(base, id=f"m-{nxt:02d}", layer=_UP.get(base["layer"], "long-term"), parent_id=base["id"])
+            for k in ("valid_to", "supersedes_id", "superseded_by_id", "parent_relation"):
+                d.pop(k, None)
+            if kind == "chunk":
+                d["decomposition_parent"] = base["id"]
+            elif kind == "closed":
+                d["valid_to"] = "2026-10-15T00:00:00+00:00"
+            elif kind == "explicit":
+                d["parent_relation"] = rng.choice(["extends", "chunk_of"])
+            else:
+                d["parent_id"] = "m-gone"
+            nxt += 1
+            docs.append(d)
+        ids = [d["id"] for d in docs]
+
+        def ranked(k_min):
+            return rng.sample(ids, rng.randint(k_min, len(ids)))
+
+        q = rng.choice(PIPE_QUERIES)
+        for tok in ("prb-6f069c5e", "zioap01", "node07", "err4041"):
+            if tok in q:
+                for d in rng.sample(docs, rng.randint(1, 2)):
+                    d["content"] += " " + tok
+        use_pg = rng.random() < 0.5
+        arms = {
+            "semantic": ranked(len(ids) // 2),
+            "lexical": {"src": "pg" if use_pg else "primary", "ids": ranked(len(ids) // 2)},
+            "lexical_local": rng.choice([None, ranked(3)]),
+            "graph": rng.choice([None, "disabled"]),
+            "temporal": [],
+        }
+        case = {
+            "name": f"pipeline-promoted-{n:03d}",
+            "docs": docs,
+            "arms": arms,
+            "df": {},
+            "usage": None,
+            "env": rng.choice([{}, {}, {}, {"SKMEMORY_TIER_CAP": "off"}, {"SKMEMORY_SEARCH_RERANK": "off"}]),
+            "query": q,
+            "limit": rng.choice([3, 5, 5, 10]),
+        }
+        got = pipeline_case(case, stats)
+        if got is not None:
+            out.append(got)
+    return out
 
 
 # --------------------------------------------------------------------------- main
@@ -1016,6 +1111,23 @@ def main():
     assert {c["cls"] for c in data["route"]} == {"identifier", "natural"}
     assert sum(1 for c in pipe if c["expected"]["page"] != c["expected"]["fused_stage"][: len(c["expected"]["page"])]) >= 10
     assert stats["route"].get("natural", 0) >= 10 and stats["route"].get("identifier", 0) >= 10, stats
+    # The promoted cases must actually collapse a pair on the page.
+    promoted = [c for c in pipe if c["name"].startswith("pipeline-promoted-")]
+
+    def open_copy(d):
+        rel = d.get("parent_relation") or (
+            "chunk_of" if d.get("decomposition_parent") == d.get("parent_id") else "promoted_from"
+        )
+        return bool(d.get("parent_id")) and not d.get("valid_to") and rel == "promoted_from"
+
+    def pairs(docs, ids):
+        on = set(ids)
+        return sum(1 for i in ids if open_copy(docs[i]) and docs[i]["parent_id"] in on)
+
+    by_case = [({d["id"]: d for d in c["docs"]}, c) for c in promoted]
+    assert all(pairs(docs, c["expected"]["page"]) == 0 for docs, c in by_case)
+    assert sum(1 for docs, c in by_case if pairs(docs, c["expected"]["fused_stage"]) > 0) >= 20
+    assert sum(1 for c in promoted if c["expected"]["page"] != c["expected"]["fused_stage"][: len(c["expected"]["page"])]) >= 10
     text = json.dumps(data, indent=1, sort_keys=False, ensure_ascii=True)
     OUT.write_text(text + "\n")
     n = sum(len(data[k]) for k in ("route", "fuse", "scores", "rerank", "demote", "tiercap", "procedures", "decay", "decay_config", "pipeline"))

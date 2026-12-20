@@ -1,6 +1,7 @@
 //! The post-arm half of `MemoryStore.search`: fuse, rerank, demote superseded,
-//! decay, demote again, tier cap, procedure order. The same order Python applies
-//! them in (see `skmemory/eval/arm_diff.py` for the replay).
+//! decay, demote again, collapse promotion pairs, tier cap, procedure order. The
+//! same order Python applies them in (see `skmemory/eval/arm_diff.py` for the
+//! replay).
 //!
 //! The caller runs the arms (SQLite, Postgres, graph) and hydrates the
 //! candidates; [`search`] only decides the final order and says how it got there.
@@ -18,6 +19,7 @@ use crate::env::Env;
 use crate::fusion::{self, ArmOutcome, Route, DEFAULT_ARM_CAP, RRF_K};
 use crate::model::Memory;
 use crate::procedures::order_procedures;
+use crate::promoted_pairs::{collapse_promoted_pairs, parent_relation_of};
 use crate::pytime::Dt;
 use crate::query_sanitizer::sanitize_query;
 use crate::rerank::Reranker;
@@ -48,6 +50,10 @@ pub struct Candidate {
     pub context_tag: String,
     /// Free-form tags, checked against a reader's never-share list.
     pub tags: Vec<String>,
+    /// `parent_id`, empty as `None`.
+    pub parent_id: Option<String>,
+    /// [`parent_relation_of`] the parent, `None` without one.
+    pub parent_relation: Option<String>,
 }
 
 impl Candidate {
@@ -76,6 +82,8 @@ impl Candidate {
             schema_version: m.schema_version,
             context_tag: m.context_tag.clone(),
             tags: m.tags.clone(),
+            parent_id: m.parent_id.clone().filter(|p| !p.is_empty()),
+            parent_relation: parent_relation_of(m.parent_id.as_deref(), &m.metadata),
         }
     }
 }
@@ -185,6 +193,8 @@ pub struct SearchTrace {
     pub demoted: Vec<String>,
     /// After the decay channel and the final demotion.
     pub decayed: Vec<String>,
+    /// One slot per promotion chain (Python's `finish_page`, before the cap).
+    pub collapsed: Vec<String>,
     /// The page: tier cap then procedure order.
     pub page: Vec<String>,
 }
@@ -278,7 +288,14 @@ pub fn search(input: &SearchInput, env: &Env) -> Option<SearchTrace> {
         _ => demoted.clone(),
     };
     let decayed = demote_superseded(&after_decay, found);
-    let capped = apply_tier_cap(&decayed, found, limit, env);
+    // One slot per promotion chain, then the tier cap: the order Python's
+    // `finish_page` applies them in. Without the collapse here a caller had to
+    // over-fetch (`3 * limit`) and collapse afterwards, which tripled the pool
+    // again inside this function: the reranker then scored a 45-row pool where
+    // Python scores 25, and the cap ran before the collapse, so the tail of the
+    // page differed from Python's on every query where both copies matched.
+    let collapsed = collapse_promoted_pairs(&decayed, found);
+    let capped = apply_tier_cap(&collapsed, found, limit, env);
     let page = order_procedures(&capped, found, query);
     Some(SearchTrace {
         route: fused.route,
@@ -287,6 +304,7 @@ pub fn search(input: &SearchInput, env: &Env) -> Option<SearchTrace> {
         reranked,
         demoted,
         decayed,
+        collapsed,
         page,
     })
 }

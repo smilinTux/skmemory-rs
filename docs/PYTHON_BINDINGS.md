@@ -44,6 +44,7 @@ production: there is no Python shim in this repo.
 | `ledger_record(skill, version, event, effect, session, host)` | owner only |
 | `ledger_top(limit, host)` | owner only |
 | `version()`, `__version__` | none |
+| `RELEASES_GIL`, `FINISHES_PAGE` (module flags, both `True`) | none: every blocking call releases the GIL; `search` returns the finished page (promotion pairs collapsed before the tier cap, as Python's `finish_page`), so ask it for the page size you want, not an over-fetched pool |
 
 Errors: `PermissionError` (owner-only under a ceiling), `ValueError` (bad `as_of`, layer, `detail`,
 id, due time), `OSError` (I/O), `RuntimeError` (anything else).

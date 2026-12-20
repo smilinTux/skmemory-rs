@@ -11,6 +11,7 @@ use serde_json::Value;
 use skmem::decay::{self, Channel, Usage};
 use skmem::env::Env;
 use skmem::fusion::{self, ArmInput, ArmOutcome, Route, RouteDecision, RRF_K};
+use skmem::promoted_pairs::parent_relation_of;
 use skmem::pytime::Dt;
 use skmem::rerank::Reranker;
 use skmem::search::{demote_superseded, search, Candidate, SearchInput};
@@ -96,6 +97,21 @@ fn candidate(d: &Value) -> Candidate {
         schema_version: d.get("schema_version").and_then(Value::as_i64).unwrap_or(2),
         context_tag: "@chef-only".into(),
         tags: vec![],
+        parent_id: opt("parent_id"),
+        parent_relation: {
+            // The same metadata mk_memory writes, through the engine's resolver.
+            let mut meta = serde_json::Map::new();
+            if let Some(r) = opt("parent_relation") {
+                meta.insert("parent_relation".into(), Value::String(r));
+            }
+            if let Some(p) = opt("decomposition_parent") {
+                meta.insert(
+                    "decomposition".into(),
+                    serde_json::json!({ "parent_id": p }),
+                );
+            }
+            parent_relation_of(opt("parent_id").as_deref(), &meta)
+        },
     }
 }
 
