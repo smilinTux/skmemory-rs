@@ -6,6 +6,25 @@ All notable changes to `skmem` are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The temporal arm now ports the whole of Python's `parse_time_window(strict=True)`, not a subset
+  (`src/bench/temporal.rs`): the `_has_date_cue` gate, ISO days (`2026-05-25`) and months
+  (`2026-05`), month names with a day or a year and the cue forms (`june 2025`, `of june`, `5th of
+  june`, "what did we decide june 5"), `may` and `march` with Python's modal and capital rules, and
+  the bare year. Against the 5604-query golden it went from 3105 exact and 1642 abstained to 4747
+  exact and 0 abstained, still 0 wrong; `tests/temporal_parity.rs` now ratchets those counts. On the
+  223-query replay this was the last deterministic arm difference: titles such as "... 2026-05-25
+  ..." abstained in Rust and answered in Python.
+- `time_window` folds the query with Python's own casefold table and matches `\d` as Python's `re`
+  does (any Unicode decimal digit), both generated into `src/temporal_tables.rs` by
+  `tests/golden/gen_temporal_tables.py`. The crate's general `casefold` is close but not exact, and
+  on `main` that gave WRONG windows, not just abstentions: Python folds U+0390 to iota plus two
+  combining marks, which are not word characters, so for "\u{390}yesterday today" Python answered
+  yesterday and Rust answered today (U+0345 did the reverse). The only abstention left is a `may`
+  or `march` whose capital test (`query[a]`, an offset into the casefold read from the original
+  query) lands on a non-ASCII character.
+
 ## [0.1.1] - 2026-12-20
 
 ### Fixed

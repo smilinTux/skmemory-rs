@@ -167,11 +167,14 @@ wanted, and refuses rather than diverge for the rest.
   `tests/temporal_parity.rs` checks 5604 Python-generated queries (every phrase family: ISO dates and
   months, month plus day or year, bare years, since/before/between, relative days/weeks/months,
   last/past N, "the past month", weekdays, this/last week/month, may/march, punctuation, unicode,
-  pairs): 3105 exact, 1642 abstained where Python answers, 0 wrong. It answers the relative phrases
-  in Python's regex order and a lone unambiguous month name right after a time preposition. It
-  abstains on an ISO-shaped date, a non-ASCII digit, any digit or a second month word near a month
-  name, bare years, `may` and `march`, and the cue forms (`of june`, `june 2025`, ...). When the
-  temporal arm abstains where Python answers, that arm contributes nothing the Python arm would have.
+  pairs): 4747 exact, 0 abstained where Python answers, 0 wrong. It ports the whole strict parser in
+  Python's precedence (the date-cue gate, ISO day and month, the relative phrases, `_month_match`
+  with the may/march rules, the bare year) over Python's exact casefold and Unicode `\d`, both from
+  generated tables (`src/temporal_tables.rs`, Python 3.12.3, Unicode 15.0.0; regenerate with
+  `tests/golden/gen_temporal_tables.py` if Python's Unicode version moves). It abstains only when the
+  may/march capital test, which reads the original query at an offset into its casefold, lands on a
+  non-ASCII character. When the temporal arm abstains where Python answers, that arm contributes
+  nothing the Python arm would have.
 - **Legacy path:** when no arm fused and none timed out, Python tries the pgvector `search_text`
   (embedding KNN, then BM25, then ILIKE, unscoped) before SQLite. Rust goes straight to the SQLite
   `LIKE` path (scoped); the pgvector `search_text` fallback is not ported.
