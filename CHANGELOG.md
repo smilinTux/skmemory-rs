@@ -6,6 +6,8 @@ All notable changes to `skmem` are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
 ### Fixed
 
 - The temporal arm now ports the whole of Python's `parse_time_window(strict=True)`, not a subset
