@@ -6,6 +6,8 @@ All notable changes to `skmem` are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-24
+
 ### Security
 
 - Files the store creates are owner-only (0600) whatever the umask: memory JSON, tombstones,
