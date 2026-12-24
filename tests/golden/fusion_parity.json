@@ -1,7 +1,7 @@
 {
  "meta": {
   "generator": "tests/golden/gen_fusion_golden.py",
-  "skmemory_commit": "9b77e7c4468acdf65bf083ee71c8bc56383cd5d4",
+  "skmemory_commit": "23b303cf0b58d0471e9e516624f0cd2bc6b9fb9a",
   "rrf_k": 60,
   "default_arm_cap": 25
  },
@@ -85283,6 +85283,3463 @@
      "m-11",
      "m-05",
      "m-20",
+     "m-06"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-000",
+   "query": "what did we decide about the gateway pool",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "stone rotate",
+     "content": "signal rebuild river orbit ledger node07",
+     "created_at": "2026-10-16T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "preference"
+    },
+    {
+     "id": "m-01",
+     "title": "stone ledger",
+     "content": "window signal secret pool archive",
+     "created_at": "2026-06-26T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "river archive",
+     "content": "quartz window pantry",
+     "created_at": "2026-10-22T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-03",
+     "title": "meadow cluster",
+     "content": "pantry lamp orbit",
+     "created_at": "2026-09-06T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "skwhisper",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-04",
+     "title": "orbit quartz",
+     "content": "ledger signal stone quartz bridge pantry",
+     "created_at": "2026-10-01T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "copper plan",
+     "content": "signal river cluster pantry abcdefghijklmnop rotate orbit",
+     "created_at": "2026-09-25T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "skwhisper",
+     "source_tier": "self-generated",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-06",
+     "title": "stone rotate",
+     "content": "signal rebuild river orbit ledger node07",
+     "created_at": "2026-10-16T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "preference",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-07",
+     "title": "stone rotate",
+     "content": "signal rebuild river orbit ledger node07",
+     "created_at": "2026-10-16T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "preference",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-00",
+     "m-06",
+     "m-03",
+     "m-02",
+     "m-05",
+     "m-04",
+     "m-07",
+     "m-01"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-04",
+      "m-05",
+      "m-01",
+      "m-07",
+      "m-00",
+      "m-06",
+      "m-03",
+      "m-02"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-00",
+       "m-06",
+       "m-03",
+       "m-02",
+       "m-05",
+       "m-04",
+       "m-07",
+       "m-01"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-04",
+       "m-05",
+       "m-01",
+       "m-07",
+       "m-00",
+       "m-06",
+       "m-03",
+       "m-02"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-00",
+     "m-06",
+     "m-03",
+     "m-02",
+     "m-04",
+     "m-05",
+     "m-01",
+     "m-07"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-00",
+     "m-06",
+     "m-03",
+     "m-02",
+     "m-04",
+     "m-05",
+     "m-01",
+     "m-07"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-001",
+   "query": "how to rotate the secret",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "copper secret",
+     "content": "orbit plan copper lamp meadow pool rebuild quartz",
+     "created_at": "2026-07-02T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-01",
+     "title": "quartz copper",
+     "content": "pantry river node",
+     "created_at": "2026-06-09T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "quartz orbit",
+     "content": "cluster copper node lamp rebuild bridge quartz pantry",
+     "created_at": "2026-06-21T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-03",
+     "title": "plan rebuild",
+     "content": "gateway secret copper lamp ledger rotate harbor signal",
+     "created_at": "2026-07-02T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-04",
+     "title": "pantry secret",
+     "content": "window river pantry orbit stone harbor",
+     "created_at": "2026-07-18T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "copper secret",
+     "content": "orbit plan copper lamp meadow pool rebuild quartz",
+     "created_at": "2026-07-02T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-06",
+     "title": "copper secret",
+     "content": "orbit plan copper lamp meadow pool rebuild quartz",
+     "created_at": "2026-07-02T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-00",
+     "m-03",
+     "m-05",
+     "m-02",
+     "m-04",
+     "m-06",
+     "m-01"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-05",
+      "m-00",
+      "m-02",
+      "m-01",
+      "m-06",
+      "m-04",
+      "m-03"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-00",
+       "m-03",
+       "m-05",
+       "m-02",
+       "m-04",
+       "m-06",
+       "m-01"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-05",
+       "m-00",
+       "m-02",
+       "m-01",
+       "m-06",
+       "m-04",
+       "m-03"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-00",
+     "m-03",
+     "m-05",
+     "m-02",
+     "m-01",
+     "m-04",
+     "m-06"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-06",
+     "m-03",
+     "m-05",
+     "m-02",
+     "m-01",
+     "m-04"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-002",
+   "query": "how to rotate the secret",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "rebuild orbit",
+     "content": "node07 rebuild node meadow copper bridge rotate secret stone",
+     "created_at": "2026-06-12T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "mcp",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-01",
+     "title": "rebuild river",
+     "content": "gateway window rotate",
+     "created_at": "2026-09-25T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "skwhisper",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-02",
+     "title": "copper lamp",
+     "content": "ledger orbit harbor quartz",
+     "created_at": "2026-08-22T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-03",
+     "title": "rotate quartz",
+     "content": "harbor ledger cluster err4041",
+     "created_at": "2026-06-15T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-04",
+     "title": "secret river",
+     "content": "window rebuild cluster pantry river lamp",
+     "created_at": "2026-08-07T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "pantry archive",
+     "content": "lamp rotate pool",
+     "created_at": "2026-06-14T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "skwhisper",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-06",
+     "title": "rebuild orbit",
+     "content": "node07 rebuild node meadow copper bridge rotate secret stone",
+     "created_at": "2026-06-12T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "mcp",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-07",
+     "title": "rebuild orbit",
+     "content": "node07 rebuild node meadow copper bridge rotate secret stone",
+     "created_at": "2026-06-12T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "mcp",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-08",
+     "title": "rebuild orbit",
+     "content": "node07 rebuild node meadow copper bridge rotate secret stone",
+     "created_at": "2026-06-12T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "mcp",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-02",
+     "m-08",
+     "m-03",
+     "m-01",
+     "m-06",
+     "m-00",
+     "m-05",
+     "m-04",
+     "m-07"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-07",
+      "m-01",
+      "m-04",
+      "m-05",
+      "m-03",
+      "m-08",
+      "m-02",
+      "m-06",
+      "m-00"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-02",
+       "m-08",
+       "m-03",
+       "m-01",
+       "m-06",
+       "m-00",
+       "m-05",
+       "m-04",
+       "m-07"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-07",
+       "m-01",
+       "m-04",
+       "m-05",
+       "m-03",
+       "m-08",
+       "m-02",
+       "m-06",
+       "m-00"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-02",
+     "m-08",
+     "m-03",
+     "m-01",
+     "m-07",
+     "m-04",
+     "m-05",
+     "m-06",
+     "m-00"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-08",
+     "m-07",
+     "m-03",
+     "m-06",
+     "m-00",
+     "m-04",
+     "m-05",
+     "m-02",
+     "m-01"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-003",
+   "query": "what did we decide about the gateway pool",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "node pantry",
+     "content": "copper window signal river pantry",
+     "created_at": "2026-08-01T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-01",
+     "title": "archive meadow",
+     "content": "gateway harbor cluster",
+     "created_at": "2026-08-22T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "web",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "pantry stone",
+     "content": "cluster orbit signal stone",
+     "created_at": "2026-08-17T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "skwhisper",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-03",
+     "title": "harbor copper",
+     "content": "secret orbit river harbor archive gateway lamp",
+     "created_at": "2026-10-20T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-04",
+     "title": "harbor node",
+     "content": "river window copper pool rebuild plan ledger stone",
+     "created_at": "2026-09-01T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "manual",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "plan rotate",
+     "content": "window ledger copper pool lamp node secret harbor",
+     "created_at": "2026-06-03T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-06",
+     "title": "node pantry",
+     "content": "copper window signal river pantry",
+     "created_at": "2026-08-01T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-07",
+     "title": "node pantry",
+     "content": "copper window signal river pantry",
+     "created_at": "2026-08-01T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-08",
+     "title": "node pantry",
+     "content": "copper window signal river pantry",
+     "created_at": "2026-08-01T08:00:00+00:00",
+     "layer": "long-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-03",
+     "m-07",
+     "m-02",
+     "m-00",
+     "m-06",
+     "m-01",
+     "m-05",
+     "m-08",
+     "m-04"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-04",
+      "m-05",
+      "m-07",
+      "m-08",
+      "m-00",
+      "m-01",
+      "m-06",
+      "m-02",
+      "m-03"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-03",
+       "m-07",
+       "m-02",
+       "m-00",
+       "m-06",
+       "m-01",
+       "m-05",
+       "m-08",
+       "m-04"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-04",
+       "m-05",
+       "m-07",
+       "m-08",
+       "m-00",
+       "m-01",
+       "m-06",
+       "m-02",
+       "m-03"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-03",
+     "m-07",
+     "m-02",
+     "m-00",
+     "m-04",
+     "m-05",
+     "m-08",
+     "m-06",
+     "m-01"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-03",
+     "m-07",
+     "m-02",
+     "m-08",
+     "m-04",
+     "m-05",
+     "m-06",
+     "m-01"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-004",
+   "query": "per node rebuild plan prb-6f069c5e",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "quartz orbit",
+     "content": "stone node rotate signal plan gateway orbit pantry",
+     "created_at": "2026-10-02T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "preference"
+    },
+    {
+     "id": "m-01",
+     "title": "quartz harbor",
+     "content": "window node07 secret node river pool rotate signal",
+     "created_at": "2026-10-11T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-02",
+     "title": "river bridge",
+     "content": "bridge plan cluster",
+     "created_at": "2026-07-03T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-03",
+     "title": "stone node",
+     "content": "bridge meadow archive quartz lamp",
+     "created_at": "2026-09-24T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "mcp",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-04",
+     "title": "bridge lamp",
+     "content": "quartz lamp pool plan cluster",
+     "created_at": "2026-09-17T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "skwhisper",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "quartz orbit",
+     "content": "stone node rotate signal plan gateway orbit pantry",
+     "created_at": "2026-10-02T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "preference",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-03",
+     "m-04",
+     "m-01",
+     "m-05",
+     "m-00",
+     "m-02"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-03",
+      "m-01",
+      "m-02",
+      "m-05",
+      "m-00",
+      "m-04"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "identifier",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-03",
+       "m-04",
+       "m-01",
+       "m-05",
+       "m-00",
+       "m-02"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-03",
+       "m-01",
+       "m-02",
+       "m-05",
+       "m-00",
+       "m-04"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-03",
+     "m-01",
+     "m-02",
+     "m-04",
+     "m-05",
+     "m-00"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-03",
+     "m-01",
+     "m-02",
+     "m-04",
+     "m-05",
+     "m-00"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-005",
+   "query": "how do we restore the cluster",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "harbor cluster",
+     "content": "rotate lamp quartz secret plan orbit signal gateway",
+     "created_at": "2026-08-04T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-01",
+     "title": "harbor orbit",
+     "content": "orbit river archive gateway",
+     "created_at": "2026-06-23T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "node river",
+     "content": "rotate lamp signal pool",
+     "created_at": "2026-06-12T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "tool-output",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-03",
+     "title": "meadow window",
+     "content": "zioap01 gateway harbor copper rotate",
+     "created_at": "2026-06-09T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-04",
+     "title": "pantry stone",
+     "content": "bridge plan node archive abcdefghijklmnop stone",
+     "created_at": "2026-07-27T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-05",
+     "title": "harbor bridge",
+     "content": "gateway pantry secret bridge harbor orbit pool",
+     "created_at": "2026-09-19T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-06",
+     "title": "harbor cluster",
+     "content": "rotate lamp quartz secret plan orbit signal gateway",
+     "created_at": "2026-08-04T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "failure",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-07",
+     "title": "harbor cluster",
+     "content": "rotate lamp quartz secret plan orbit signal gateway",
+     "created_at": "2026-08-04T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "failure",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-08",
+     "title": "harbor cluster",
+     "content": "rotate lamp quartz secret plan orbit signal gateway",
+     "created_at": "2026-08-04T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "failure",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-06",
+     "m-05",
+     "m-01",
+     "m-04",
+     "m-08",
+     "m-00",
+     "m-07",
+     "m-03",
+     "m-02"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-00",
+      "m-04",
+      "m-05",
+      "m-06",
+      "m-03",
+      "m-08",
+      "m-02",
+      "m-07",
+      "m-01"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-06",
+       "m-05",
+       "m-01",
+       "m-04",
+       "m-08",
+       "m-00",
+       "m-07",
+       "m-03",
+       "m-02"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-00",
+       "m-04",
+       "m-05",
+       "m-06",
+       "m-03",
+       "m-08",
+       "m-02",
+       "m-07",
+       "m-01"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-06",
+     "m-05",
+     "m-01",
+     "m-04",
+     "m-00",
+     "m-08",
+     "m-03",
+     "m-07",
+     "m-02"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-05",
+     "m-06",
+     "m-01",
+     "m-04",
+     "m-08",
+     "m-03",
+     "m-07",
+     "m-02"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-006",
+   "query": "the rebuild plan for the cluster and the node",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "river copper",
+     "content": "rotate lamp signal secret harbor gateway quartz",
+     "created_at": "2026-10-10T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-01",
+     "title": "meadow stone",
+     "content": "gateway node07 harbor meadow zioap01 cluster",
+     "created_at": "2026-06-05T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "plan meadow",
+     "content": "lamp signal rebuild river rotate secret orbit",
+     "created_at": "2026-09-05T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-03",
+     "title": "node quartz",
+     "content": "stone archive prb-6f069c5e node",
+     "created_at": "2026-06-17T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-04",
+     "title": "pantry lamp",
+     "content": "signal quartz node07 gateway cluster pantry secret pool river",
+     "created_at": "2026-08-13T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "self-generated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-05",
+     "title": "node secret",
+     "content": "ledger quartz rotate copper node stone",
+     "created_at": "2026-08-07T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-06",
+     "title": "river copper",
+     "content": "rotate lamp signal secret harbor gateway quartz",
+     "created_at": "2026-10-10T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-07",
+     "title": "river copper",
+     "content": "rotate lamp signal secret harbor gateway quartz",
+     "created_at": "2026-10-10T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-01",
+     "m-03",
+     "m-04",
+     "m-00",
+     "m-07",
+     "m-05",
+     "m-02",
+     "m-06"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-04",
+      "m-00",
+      "m-01",
+      "m-07",
+      "m-06",
+      "m-02",
+      "m-03",
+      "m-05"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-01",
+       "m-03",
+       "m-04",
+       "m-00",
+       "m-07",
+       "m-05",
+       "m-02",
+       "m-06"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-04",
+       "m-00",
+       "m-01",
+       "m-07",
+       "m-06",
+       "m-02",
+       "m-03",
+       "m-05"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-01",
+     "m-03",
+     "m-04",
+     "m-00",
+     "m-07",
+     "m-06",
+     "m-02",
+     "m-05"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-01",
+     "m-03",
+     "m-04",
+     "m-00",
+     "m-07",
+     "m-06",
+     "m-02",
+     "m-05"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-007",
+   "query": "node07 restart",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "signal stone",
+     "content": "node ledger window rebuild orbit secret",
+     "created_at": "2026-10-25T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-01",
+     "title": "window rebuild",
+     "content": "gateway quartz abcdefghijklmnop pantry err4041 bridge",
+     "created_at": "2026-07-15T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "copper rebuild",
+     "content": "rebuild pantry signal orbit",
+     "created_at": "2026-06-23T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "preference"
+    },
+    {
+     "id": "m-03",
+     "title": "ledger secret",
+     "content": "pool lamp meadow archive orbit copper cluster",
+     "created_at": "2026-08-18T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-04",
+     "title": "rotate node",
+     "content": "archive node bridge river stone rebuild pantry",
+     "created_at": "2026-07-22T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "node plan",
+     "content": "copper harbor node secret archive pantry signal cluster",
+     "created_at": "2026-10-20T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "skwhisper",
+     "source_tier": "self-generated",
+     "schema_version": 1,
+     "kind": "preference"
+    },
+    {
+     "id": "m-06",
+     "title": "pool quartz",
+     "content": "gateway cluster ledger window",
+     "created_at": "2026-07-03T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-07",
+     "title": "bridge lamp",
+     "content": "harbor river gateway cluster secret copper plan quartz",
+     "created_at": "2026-08-06T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-08",
+     "title": "signal stone",
+     "content": "node ledger window rebuild orbit secret",
+     "created_at": "2026-10-25T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-09",
+     "title": "signal stone",
+     "content": "node ledger window rebuild orbit secret",
+     "created_at": "2026-10-25T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-10",
+     "title": "signal stone",
+     "content": "node ledger window rebuild orbit secret",
+     "created_at": "2026-10-25T08:00:00+00:00",
+     "layer": "long-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-03",
+     "m-01",
+     "m-02",
+     "m-07",
+     "m-08",
+     "m-05",
+     "m-00",
+     "m-10",
+     "m-09",
+     "m-04",
+     "m-06"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-06",
+      "m-05",
+      "m-09",
+      "m-02",
+      "m-07",
+      "m-10",
+      "m-00",
+      "m-04",
+      "m-03",
+      "m-08",
+      "m-01"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "identifier",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-03",
+       "m-01",
+       "m-02",
+       "m-07",
+       "m-08",
+       "m-05",
+       "m-00",
+       "m-10",
+       "m-09",
+       "m-04",
+       "m-06"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-06",
+       "m-05",
+       "m-09",
+       "m-02",
+       "m-07",
+       "m-10",
+       "m-00",
+       "m-04",
+       "m-03",
+       "m-08",
+       "m-01"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-06",
+     "m-05",
+     "m-09",
+     "m-03",
+     "m-01",
+     "m-02",
+     "m-07",
+     "m-08",
+     "m-10",
+     "m-00",
+     "m-04"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-06",
+     "m-05",
+     "m-09",
+     "m-03",
+     "m-01",
+     "m-02",
+     "m-07",
+     "m-08",
+     "m-10",
+     "m-04"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-008",
+   "query": "the rebuild plan for the cluster and the node",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "copper pantry",
+     "content": "meadow pool node gateway plan rebuild",
+     "created_at": "2026-07-04T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-01",
+     "title": "lamp window",
+     "content": "gateway err4041 bridge ledger meadow secret stone copper",
+     "created_at": "2026-08-20T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "harbor bridge",
+     "content": "plan harbor window stone",
+     "created_at": "2026-08-22T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-03",
+     "title": "river pool",
+     "content": "plan meadow window pool rotate signal",
+     "created_at": "2026-08-10T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "manual",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-04",
+     "title": "rebuild river",
+     "content": "secret window archive river copper gateway rebuild stone",
+     "created_at": "2026-07-18T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "skwhisper",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "orbit plan",
+     "content": "pool rebuild rotate meadow",
+     "created_at": "2026-07-10T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-06",
+     "title": "copper pantry",
+     "content": "meadow pool node gateway plan rebuild",
+     "created_at": "2026-07-04T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 1,
+     "kind": "fact",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-00",
+     "m-02",
+     "m-03",
+     "m-06",
+     "m-04",
+     "m-01",
+     "m-05"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-02",
+      "m-01",
+      "m-03",
+      "m-00",
+      "m-06",
+      "m-05",
+      "m-04"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-00",
+       "m-02",
+       "m-03",
+       "m-06",
+       "m-04",
+       "m-01",
+       "m-05"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-02",
+       "m-01",
+       "m-03",
+       "m-00",
+       "m-06",
+       "m-05",
+       "m-04"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-00",
+     "m-02",
+     "m-03",
+     "m-06",
+     "m-01",
+     "m-04",
+     "m-05"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-00",
+     "m-02",
+     "m-03",
+     "m-06",
+     "m-01",
+     "m-04",
+     "m-05"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-009",
+   "query": "per node rebuild plan prb-6f069c5e",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "archive window",
+     "content": "cluster river copper signal rebuild",
+     "created_at": "2026-10-15T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-01",
+     "title": "archive rebuild",
+     "content": "copper secret cluster rotate gateway",
+     "created_at": "2026-08-10T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "manual",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "secret window",
+     "content": "plan abcdefghijklmnop pool node rebuild quartz cluster bridge copper",
+     "created_at": "2026-09-09T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-03",
+     "title": "stone rotate",
+     "content": "archive lamp secret rotate meadow err4041 river plan",
+     "created_at": "2026-08-23T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-04",
+     "title": "window signal",
+     "content": "ledger window secret archive rotate pantry plan",
+     "created_at": "2026-09-17T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-05",
+     "title": "rebuild rotate",
+     "content": "pool cluster node quartz lamp archive bridge gateway",
+     "created_at": "2026-10-07T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "skwhisper",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-06",
+     "title": "archive orbit",
+     "content": "orbit ledger bridge cluster archive abcdefghijklmnop pantry secret rotate",
+     "created_at": "2026-10-22T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "mcp",
+     "source_tier": "tool-output",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-07",
+     "title": "archive window",
+     "content": "cluster river copper signal rebuild",
+     "created_at": "2026-10-15T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-08",
+     "title": "archive window",
+     "content": "cluster river copper signal rebuild",
+     "created_at": "2026-10-15T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-09",
+     "title": "archive window",
+     "content": "cluster river copper signal rebuild",
+     "created_at": "2026-10-15T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-10",
+     "title": "archive window",
+     "content": "cluster river copper signal rebuild",
+     "created_at": "2026-10-15T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-01",
+     "m-06",
+     "m-10",
+     "m-03",
+     "m-08",
+     "m-02",
+     "m-07",
+     "m-05",
+     "m-09",
+     "m-04",
+     "m-00"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-08",
+      "m-07",
+      "m-10",
+      "m-05",
+      "m-00",
+      "m-06",
+      "m-09",
+      "m-01",
+      "m-03",
+      "m-04",
+      "m-02"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "identifier",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-01",
+       "m-06",
+       "m-10",
+       "m-03",
+       "m-08",
+       "m-02",
+       "m-07",
+       "m-05",
+       "m-09",
+       "m-04",
+       "m-00"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-08",
+       "m-07",
+       "m-10",
+       "m-05",
+       "m-00",
+       "m-06",
+       "m-09",
+       "m-01",
+       "m-03",
+       "m-04",
+       "m-02"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-08",
+     "m-07",
+     "m-10",
+     "m-01",
+     "m-06",
+     "m-05",
+     "m-03",
+     "m-00",
+     "m-02",
+     "m-09",
+     "m-04"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-08",
+     "m-07",
+     "m-10",
+     "m-01",
+     "m-06",
+     "m-05",
+     "m-03",
+     "m-02",
+     "m-09",
+     "m-04"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-010",
+   "query": "per node rebuild plan prb-6f069c5e",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "secret pool",
+     "content": "node river signal",
+     "created_at": "2026-08-02T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "manual",
+     "source_tier": "web",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-01",
+     "title": "ledger orbit",
+     "content": "river copper pool lamp signal archive",
+     "created_at": "2026-10-11T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "bridge window",
+     "content": "gateway node quartz rebuild orbit lamp rotate copper",
+     "created_at": "2026-06-25T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "mcp",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-03",
+     "title": "copper ledger",
+     "content": "bridge river cluster window gateway rebuild prb-6f069c5e archive plan",
+     "created_at": "2026-07-18T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "web",
+     "schema_version": 1,
+     "kind": "fact"
+    },
+    {
+     "id": "m-04",
+     "title": "harbor copper",
+     "content": "pantry river orbit cluster secret",
+     "created_at": "2026-07-12T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "archive stone",
+     "content": "secret rebuild stone",
+     "created_at": "2026-10-20T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-06",
+     "title": "secret pool",
+     "content": "node river signal",
+     "created_at": "2026-08-02T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "manual",
+     "source_tier": "web",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-01",
+     "m-03",
+     "m-04",
+     "m-00",
+     "m-02",
+     "m-05",
+     "m-06"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-04",
+      "m-00",
+      "m-02",
+      "m-01",
+      "m-05",
+      "m-06",
+      "m-03"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "identifier",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-01",
+       "m-03",
+       "m-04",
+       "m-00",
+       "m-02",
+       "m-05",
+       "m-06"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-04",
+       "m-00",
+       "m-02",
+       "m-01",
+       "m-05",
+       "m-06",
+       "m-03"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-04",
+     "m-03",
+     "m-00",
+     "m-02",
+     "m-01",
+     "m-05",
+     "m-06"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-04",
+     "m-03",
+     "m-00",
+     "m-02",
+     "m-01",
+     "m-05",
+     "m-06"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-011",
+   "query": "how to rotate the secret",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "archive pantry",
+     "content": "gateway archive harbor pool cluster signal",
+     "created_at": "2026-09-24T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-01",
+     "title": "rotate pool",
+     "content": "node archive bridge rebuild orbit prb-6f069c5e river",
+     "created_at": "2026-07-21T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-02",
+     "title": "plan quartz",
+     "content": "err4041 secret ledger gateway signal quartz harbor rebuild",
+     "created_at": "2026-06-20T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-03",
+     "title": "bridge plan",
+     "content": "window signal orbit quartz meadow lamp",
+     "created_at": "2026-06-25T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-04",
+     "title": "copper rotate",
+     "content": "gateway node07 cluster plan harbor quartz",
+     "created_at": "2026-10-07T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "rotate lamp",
+     "content": "river rebuild pool quartz stone",
+     "created_at": "2026-06-14T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-06",
+     "title": "meadow copper",
+     "content": "river gateway archive window bridge meadow cluster",
+     "created_at": "2026-06-14T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "skwhisper",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-07",
+     "title": "archive pantry",
+     "content": "gateway archive harbor pool cluster signal",
+     "created_at": "2026-09-24T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-08",
+     "title": "archive pantry",
+     "content": "gateway archive harbor pool cluster signal",
+     "created_at": "2026-09-24T08:00:00+00:00",
+     "layer": "long-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-01",
+     "m-07",
+     "m-00",
+     "m-05",
+     "m-03",
+     "m-08",
+     "m-06",
+     "m-02",
+     "m-04"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-07",
+      "m-05",
+      "m-06",
+      "m-08",
+      "m-00",
+      "m-03",
+      "m-04",
+      "m-02",
+      "m-01"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-01",
+       "m-07",
+       "m-00",
+       "m-05",
+       "m-03",
+       "m-08",
+       "m-06",
+       "m-02",
+       "m-04"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-07",
+       "m-05",
+       "m-06",
+       "m-08",
+       "m-00",
+       "m-03",
+       "m-04",
+       "m-02",
+       "m-01"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-01",
+     "m-07",
+     "m-00",
+     "m-05",
+     "m-06",
+     "m-08",
+     "m-03",
+     "m-04",
+     "m-02"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-01",
+     "m-07",
+     "m-08",
+     "m-05",
+     "m-06",
+     "m-03",
+     "m-04",
+     "m-02"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-012",
+   "query": "the rebuild plan for the cluster and the node",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "bridge meadow",
+     "content": "rebuild cluster harbor rotate pantry quartz bridge meadow",
+     "created_at": "2026-10-18T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-01",
+     "title": "cluster copper",
+     "content": "secret cluster rotate lamp",
+     "created_at": "2026-10-04T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "cluster archive",
+     "content": "window signal bridge cluster",
+     "created_at": "2026-08-24T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "skwhisper",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-03",
+     "title": "signal bridge",
+     "content": "bridge lamp archive river secret meadow",
+     "created_at": "2026-08-18T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "preference"
+    },
+    {
+     "id": "m-04",
+     "title": "quartz window",
+     "content": "signal archive lamp node bridge",
+     "created_at": "2026-09-16T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-05",
+     "title": "node harbor",
+     "content": "ledger bridge prb-6f069c5e gateway signal rotate archive lamp",
+     "created_at": "2026-07-16T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-06",
+     "title": "river lamp",
+     "content": "window archive harbor pantry prb-6f069c5e",
+     "created_at": "2026-07-23T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-07",
+     "title": "pool river",
+     "content": "zioap01 plan copper meadow stone",
+     "created_at": "2026-10-11T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "skwhisper",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-08",
+     "title": "bridge meadow",
+     "content": "rebuild cluster harbor rotate pantry quartz bridge meadow",
+     "created_at": "2026-10-18T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-09",
+     "title": "bridge meadow",
+     "content": "rebuild cluster harbor rotate pantry quartz bridge meadow",
+     "created_at": "2026-10-18T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-09",
+     "m-08",
+     "m-06",
+     "m-02",
+     "m-03",
+     "m-05",
+     "m-07",
+     "m-04",
+     "m-00",
+     "m-01"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-05",
+      "m-07",
+      "m-03",
+      "m-06",
+      "m-09",
+      "m-04",
+      "m-00",
+      "m-08",
+      "m-01",
+      "m-02"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-09",
+       "m-08",
+       "m-06",
+       "m-02",
+       "m-03",
+       "m-05",
+       "m-07",
+       "m-04",
+       "m-00",
+       "m-01"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-05",
+       "m-07",
+       "m-03",
+       "m-06",
+       "m-09",
+       "m-04",
+       "m-00",
+       "m-08",
+       "m-01",
+       "m-02"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-09",
+     "m-08",
+     "m-06",
+     "m-02",
+     "m-05",
+     "m-07",
+     "m-03",
+     "m-04",
+     "m-00",
+     "m-01"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-09",
+     "m-08",
+     "m-06",
+     "m-02",
+     "m-05",
+     "m-07",
+     "m-03",
+     "m-04",
+     "m-00",
+     "m-01"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-013",
+   "query": "the rebuild plan for the cluster and the node",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "plan window",
+     "content": "pantry lamp quartz secret bridge harbor plan",
+     "created_at": "2026-07-05T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-01",
+     "title": "stone orbit",
+     "content": "lamp river node rebuild",
+     "created_at": "2026-08-15T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "mcp",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-02",
+     "title": "quartz plan",
+     "content": "orbit rebuild lamp ledger plan secret stone",
+     "created_at": "2026-09-20T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-03",
+     "title": "secret node",
+     "content": "node bridge rebuild node07 copper orbit",
+     "created_at": "2026-07-04T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-04",
+     "title": "plan stone",
+     "content": "pantry river secret",
+     "created_at": "2026-07-22T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-05",
+     "title": "plan window",
+     "content": "pantry lamp quartz secret bridge harbor plan",
+     "created_at": "2026-07-05T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-06",
+     "title": "plan window",
+     "content": "pantry lamp quartz secret bridge harbor plan",
+     "created_at": "2026-07-05T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-07",
+     "title": "plan window",
+     "content": "pantry lamp quartz secret bridge harbor plan",
+     "created_at": "2026-07-05T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-08",
+     "title": "plan window",
+     "content": "pantry lamp quartz secret bridge harbor plan",
+     "created_at": "2026-07-05T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-02",
+     "m-07",
+     "m-05",
+     "m-01",
+     "m-00",
+     "m-04",
+     "m-06",
+     "m-03",
+     "m-08"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-00",
+      "m-03",
+      "m-07",
+      "m-02",
+      "m-05",
+      "m-06",
+      "m-04",
+      "m-01",
+      "m-08"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-02",
+       "m-07",
+       "m-05",
+       "m-01",
+       "m-00",
+       "m-04",
+       "m-06",
+       "m-03",
+       "m-08"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-00",
+       "m-03",
+       "m-07",
+       "m-02",
+       "m-05",
+       "m-06",
+       "m-04",
+       "m-01",
+       "m-08"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-02",
+     "m-07",
+     "m-05",
+     "m-01",
+     "m-00",
+     "m-03",
+     "m-04",
+     "m-06",
+     "m-08"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-02",
+     "m-07",
+     "m-05",
+     "m-01",
+     "m-08",
+     "m-03",
+     "m-04",
+     "m-06"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-014",
+   "query": "steps to rebuild the archive",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "rotate stone",
+     "content": "pool orbit node signal ledger rotate archive secret",
+     "created_at": "2026-06-22T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-01",
+     "title": "rotate plan",
+     "content": "gateway quartz harbor plan window zioap01 node signal lamp",
+     "created_at": "2026-10-10T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "skwhisper",
+     "source_tier": "tool-output",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-02",
+     "title": "stone rebuild",
+     "content": "abcdefghijklmnop signal river copper pool meadow stone rotate orbit",
+     "created_at": "2026-06-25T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-03",
+     "title": "rebuild archive",
+     "content": "bridge rebuild archive pool rotate pantry secret node07 meadow",
+     "created_at": "2026-09-18T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "web",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-04",
+     "title": "river secret",
+     "content": "copper meadow orbit err4041",
+     "created_at": "2026-08-28T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "web-fetch",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-05",
+     "title": "signal secret",
+     "content": "river secret orbit gateway cluster harbor stone lamp",
+     "created_at": "2026-09-08T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-06",
+     "title": "rotate stone",
+     "content": "pool orbit node signal ledger rotate archive secret",
+     "created_at": "2026-06-22T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 0.0,
+     "source": "manual",
+     "source_tier": "self-generated",
+     "schema_version": 2,
+     "kind": "fact",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-01",
+     "m-06",
+     "m-00",
+     "m-04",
+     "m-02",
+     "m-03",
+     "m-05"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-05",
+      "m-02",
+      "m-00",
+      "m-06",
+      "m-04",
+      "m-03",
+      "m-01"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "natural",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-01",
+       "m-06",
+       "m-00",
+       "m-04",
+       "m-02",
+       "m-03",
+       "m-05"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-05",
+       "m-02",
+       "m-00",
+       "m-06",
+       "m-04",
+       "m-03",
+       "m-01"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-01",
+     "m-06",
+     "m-00",
+     "m-04",
+     "m-05",
+     "m-02",
+     "m-03"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-05",
+     "m-06",
+     "m-00",
+     "m-04",
+     "m-01",
+     "m-02",
+     "m-03"
+    ]
+   }
+  },
+  {
+   "name": "pipeline-unlabeled-chunk-015",
+   "query": "per node rebuild plan prb-6f069c5e",
+   "limit": 10,
+   "env": {},
+   "docs": [
+    {
+     "id": "m-00",
+     "title": "secret stone",
+     "content": "bridge cluster plan pool gateway ledger orbit err4041",
+     "created_at": "2026-08-13T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "skwhisper",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "failure"
+    },
+    {
+     "id": "m-01",
+     "title": "river bridge",
+     "content": "bridge window rebuild lamp copper quartz rotate",
+     "created_at": "2026-06-05T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 4.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "fact"
+    },
+    {
+     "id": "m-02",
+     "title": "secret lamp",
+     "content": "pool ledger copper signal",
+     "created_at": "2026-06-02T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 4.0,
+     "source": "mcp",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "preference"
+    },
+    {
+     "id": "m-03",
+     "title": "node archive",
+     "content": "node07 orbit river rebuild window plan",
+     "created_at": "2026-09-21T08:00:00+00:00",
+     "layer": "short-term",
+     "intensity": 9.0,
+     "source": "manual",
+     "source_tier": "user-stated",
+     "schema_version": 2,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-04",
+     "title": "secret rotate",
+     "content": "harbor secret rebuild river archive",
+     "created_at": "2026-07-15T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 0.0,
+     "source": "web-fetch",
+     "source_tier": "tool-output",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "success"
+    },
+    {
+     "id": "m-05",
+     "title": "secret stone",
+     "content": "bridge cluster plan pool gateway ledger orbit err4041",
+     "created_at": "2026-08-13T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "skwhisper",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "failure",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-06",
+     "title": "secret stone",
+     "content": "bridge cluster plan pool gateway ledger orbit err4041",
+     "created_at": "2026-08-13T08:00:00+00:00",
+     "layer": "mid-term",
+     "intensity": 9.0,
+     "source": "skwhisper",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "failure",
+     "parent_id": "m-00"
+    },
+    {
+     "id": "m-07",
+     "title": "secret stone",
+     "content": "bridge cluster plan pool gateway ledger orbit err4041",
+     "created_at": "2026-08-13T08:00:00+00:00",
+     "layer": "long-term",
+     "intensity": 9.0,
+     "source": "skwhisper",
+     "source_tier": "user-stated",
+     "schema_version": 1,
+     "kind": "procedure",
+     "outcome": "failure",
+     "parent_id": "m-00"
+    }
+   ],
+   "arms": {
+    "semantic": [
+     "m-01",
+     "m-05",
+     "m-00",
+     "m-07",
+     "m-03",
+     "m-02",
+     "m-06",
+     "m-04"
+    ],
+    "lexical": {
+     "src": "pg",
+     "ids": [
+      "m-01",
+      "m-03",
+      "m-07",
+      "m-00",
+      "m-05",
+      "m-02",
+      "m-04",
+      "m-06"
+     ]
+    },
+    "lexical_local": null,
+    "graph": null,
+    "temporal": []
+   },
+   "df": {},
+   "usage": null,
+   "decay_as_of": "2026-11-01T12:00:00+00:00",
+   "expected": {
+    "route": "identifier",
+    "arm_outcomes": [
+     {
+      "name": "semantic",
+      "status": "ok",
+      "ids": [
+       "m-01",
+       "m-05",
+       "m-00",
+       "m-07",
+       "m-03",
+       "m-02",
+       "m-06",
+       "m-04"
+      ]
+     },
+     {
+      "name": "lexical",
+      "status": "ok",
+      "ids": [
+       "m-01",
+       "m-03",
+       "m-07",
+       "m-00",
+       "m-05",
+       "m-02",
+       "m-04",
+       "m-06"
+      ]
+     },
+     {
+      "name": "lexical_local",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "graph",
+      "status": "unavailable",
+      "ids": []
+     },
+     {
+      "name": "temporal",
+      "status": "abstained",
+      "ids": []
+     }
+    ],
+    "fused_stage": [
+     "m-01",
+     "m-03",
+     "m-07",
+     "m-05",
+     "m-00",
+     "m-02",
+     "m-04",
+     "m-06"
+    ],
+    "fused_returned": true,
+    "page": [
+     "m-01",
+     "m-03",
+     "m-07",
+     "m-05",
+     "m-02",
+     "m-04",
      "m-06"
     ]
    }

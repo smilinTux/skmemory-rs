@@ -13,6 +13,13 @@ All notable changes to `skmem` are documented here. The format follows
   so any local account that could traverse the home directory could read every memory. Existing files
   keep their mode until rewritten; `chmod 700` the store's parent directory to cover them.
 
+### Fixed
+
+- A chunk is no longer hidden behind its parent. The promotion collapse took any bare `parent_id` for
+  a promotion copy, but chunks that lost their marker in a restore have one too, so the page showed the
+  parent (often a preview stub) instead of the text. Promotion always moves up a layer: a child in its
+  parent's own layer keeps its slot. Same fix as Python; 16 new pipeline cases in the fusion golden.
+
 ## [0.1.2] - 2026-12-20
 
 ### Fixed

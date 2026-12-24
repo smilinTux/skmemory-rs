@@ -979,6 +979,7 @@ def pipeline_cases():
         if got is not None:
             out.append(got)
     out.extend(promoted_pipeline_cases(stats))
+    out.extend(unlabeled_chunk_pipeline_cases(stats))
     return out, stats
 
 
@@ -1063,6 +1064,50 @@ def promoted_pipeline_cases(stats):
             "env": rng.choice([{}, {}, {}, {"SKMEMORY_TIER_CAP": "off"}, {"SKMEMORY_SEARCH_RERANK": "off"}]),
             "query": q,
             "limit": rng.choice([3, 5, 5, 10]),
+        }
+        got = pipeline_case(case, stats)
+        if got is not None:
+            out.append(got)
+    return out
+
+
+def unlabeled_chunk_pipeline_cases(stats):
+    """Children with a bare ``parent_id`` in their parent's own layer.
+
+    A chunk that lost its marker in a restore looks like a promotion copy to
+    ``parent_relation_of``, but promotion always moves up a layer, so these must keep
+    their slot. Half the cases also promote the parent. Own RNG, appended last.
+    """
+    rng = random.Random(626262)
+    out = []
+    for n in range(16):
+        docs = [rand_doc(rng, i, None, rng.sample(IDENTS[:5], 2)) for i in range(rng.randint(5, 9))]
+        for d in docs:
+            d["layer"] = rng.choice(["short-term", "mid-term"])
+            for k in ("valid_to", "supersedes_id", "superseded_by_id", "parent_id"):
+                d.pop(k, None)
+        parent, nxt = docs[0], len(docs)
+        for _ in range(rng.randint(1, 3)):
+            docs.append(dict(parent, id=f"m-{nxt:02d}", parent_id=parent["id"]))
+            nxt += 1
+        if n % 2:
+            docs.append(dict(parent, id=f"m-{nxt:02d}", parent_id=parent["id"], layer=_UP[parent["layer"]]))
+        ids = [d["id"] for d in docs]
+        case = {
+            "name": f"pipeline-unlabeled-chunk-{n:03d}",
+            "docs": docs,
+            "arms": {
+                "semantic": rng.sample(ids, len(ids)),
+                "lexical": {"src": "pg", "ids": rng.sample(ids, len(ids))},
+                "lexical_local": None,
+                "graph": None,
+                "temporal": [],
+            },
+            "df": {},
+            "usage": None,
+            "env": {},
+            "query": rng.choice(PIPE_QUERIES),
+            "limit": 10,
         }
         got = pipeline_case(case, stats)
         if got is not None:
