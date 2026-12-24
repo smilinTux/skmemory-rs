@@ -73,6 +73,38 @@ fn unsafe_ids_are_refused() {
     let _ = fs::remove_dir_all(&d);
 }
 
+/// The usual umask (022) would leave these 0644: readable by every local account.
+#[test]
+fn files_the_store_creates_are_owner_only() {
+    use std::os::unix::fs::PermissionsExt;
+    let d = scratch("modes");
+    let s = Store::open(&d).unwrap();
+    let m = mem("a", Layer::Short, "2026-01-01T00:00:00+00:00");
+    s.save(&m, &own()).unwrap();
+    let _idx = skmem::index::Index::open(&d, true).unwrap();
+    let led = skmem::ledger::Ledger::new(&d, Some("h"), &own());
+    led.record("skill", "1", "served", &Default::default())
+        .unwrap();
+    let mut seen = Vec::new();
+    let mut dirs = vec![d.clone()];
+    while let Some(dir) = dirs.pop() {
+        for e in fs::read_dir(dir).unwrap() {
+            let p = e.unwrap().path();
+            if p.is_dir() {
+                dirs.push(p);
+                continue;
+            }
+            let mode = fs::metadata(&p).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode & 0o077, 0, "{} is {mode:o}", p.display());
+            seen.push(p.file_name().unwrap().to_string_lossy().into_owned());
+        }
+    }
+    assert!(seen.iter().any(|n| n == "a.json"), "{seen:?}");
+    assert!(seen.iter().any(|n| n == "index.db"), "{seen:?}");
+    assert!(seen.iter().any(|n| n.ends_with(".jsonl")), "{seen:?}");
+    let _ = fs::remove_dir_all(&d);
+}
+
 #[test]
 fn invalid_files_are_skipped_by_list_and_reported_by_load() {
     let d = scratch("invalid");

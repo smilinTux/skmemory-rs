@@ -6,6 +6,13 @@ All notable changes to `skmem` are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- Files the store creates are owner-only (0600) whatever the umask: memory JSON, tombstones,
+  `index.db` (its `-wal` and `-shm` inherit the mode) and the outcome ledger. They were 0644 or 0664,
+  so any local account that could traverse the home directory could read every memory. Existing files
+  keep their mode until rewritten; `chmod 700` the store's parent directory to cover them.
+
 ## [0.1.2] - 2026-12-20
 
 ### Fixed

@@ -543,6 +543,7 @@ fn ro_uri(path: &Path) -> String {
 }
 
 fn open_conn(path: &Path, busy_ms: u64) -> rusqlite::Result<Connection> {
+    crate::flat::create_private(path);
     let conn = Connection::open(path)?;
     conn.busy_timeout(Duration::from_millis(busy_ms))?;
     // journal_mode returns a row; a concurrent opener may already have set WAL.

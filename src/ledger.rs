@@ -34,6 +34,7 @@ use std::collections::HashMap;
 use std::fmt;
 use std::fs::{self, OpenOptions};
 use std::io::{Read, Seek, SeekFrom, Write};
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -383,7 +384,11 @@ impl Ledger {
         }
         fs::create_dir_all(&self.dir)?;
         let path = self.file(when);
-        let mut f = OpenOptions::new().append(true).create(true).open(&path)?;
+        let mut f = OpenOptions::new()
+            .append(true)
+            .create(true)
+            .mode(crate::flat::PRIVATE_MODE)
+            .open(&path)?;
         let mut buf = Vec::new();
         if f.metadata()?.len() > 0 {
             let mut rd = fs::File::open(&path)?;
@@ -469,6 +474,7 @@ impl Ledger {
 
     fn conn(&self) -> rusqlite::Result<Connection> {
         let _ = fs::create_dir_all(&self.base);
+        crate::flat::create_private(&self.db_path);
         let c = Connection::open(&self.db_path)?;
         c.busy_timeout(Duration::from_secs(30))?;
         c.execute_batch(

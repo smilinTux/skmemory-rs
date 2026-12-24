@@ -8,6 +8,7 @@ use crate::model::{Layer, Memory, ModelError};
 use std::collections::HashMap;
 use std::fs;
 use std::io::{self, Write};
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -66,6 +67,24 @@ pub fn atomic_write_crashing(path: &Path, data: &[u8], crash: CrashPoint) -> io:
     atomic_write_inner(path, data, Some(crash))
 }
 
+/// Memories are private: files the store creates are owner-only, whatever the
+/// umask or the parent directory's mode.
+pub(crate) const PRIVATE_MODE: u32 = 0o600;
+
+/// Create `path` empty and owner-only when it does not exist, so SQLite opens a
+/// private file (its `-wal` and `-shm` copy the database's mode).
+///
+/// `create_new` never opens an existing file. That matters: closing any other
+/// descriptor on a live database drops this process's SQLite locks on it.
+/// Best effort: the open that follows reports the real error.
+pub(crate) fn create_private(path: &Path) {
+    let _ = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(PRIVATE_MODE)
+        .open(path);
+}
+
 fn atomic_write_inner(path: &Path, data: &[u8], crash: Option<CrashPoint>) -> io::Result<()> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
     fs::create_dir_all(parent)?;
@@ -79,6 +98,7 @@ fn atomic_write_inner(path: &Path, data: &[u8], crash: Option<CrashPoint>) -> io
         let mut f = fs::OpenOptions::new()
             .write(true)
             .create_new(true)
+            .mode(PRIVATE_MODE)
             .open(&tmp)?;
         f.write_all(data)?;
         f.flush()?;
