@@ -1017,6 +1017,7 @@ impl IntentionStore {
         let dir = base.join("intentions");
         fs::create_dir_all(&dir)?;
         let db_path = base.join("index.db");
+        crate::flat::create_private(&db_path);
         let conn = Connection::open(&db_path)?;
         conn.busy_timeout(Duration::from_millis(busy_ms))?;
         let _ = conn.query_row("PRAGMA journal_mode=WAL", [], |_| Ok(()));
