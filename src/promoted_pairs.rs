@@ -86,7 +86,18 @@ fn open_copy_parent(c: &Candidate) -> Option<&str> {
 /// `found` are kept as they are.
 pub fn collapse_promoted_pairs(ids: &[String], found: &HashMap<String, Candidate>) -> Vec<String> {
     let on_page: HashSet<&str> = ids.iter().map(String::as_str).collect();
-    let parent_of = |id: &str| found.get(id).and_then(open_copy_parent);
+    // The on-page memory `id` was promoted from. Promotion always lands in a higher
+    // layer, so a child that did not move up is a chunk whose marker was lost (a
+    // 2026-10 restore left ~11,000 with a bare `parent_id`): collapsing it would hide
+    // its text behind the parent.
+    let parent_of = |id: &str| {
+        let parent = found
+            .get(id)
+            .and_then(open_copy_parent)
+            .filter(|p| on_page.contains(p))?;
+        let (child, src) = (layer_rank(found.get(id)), layer_rank(found.get(parent)));
+        (child < 0 || child > src).then_some(parent)
+    };
     let mut copies: HashMap<&str, Vec<&str>> = HashMap::new();
     for id in ids {
         if let Some(parent) = parent_of(id) {
@@ -102,7 +113,7 @@ pub fn collapse_promoted_pairs(ids: &[String], found: &HashMap<String, Candidate
         let mut cur = id.to_string();
         let mut seen: HashSet<String> = HashSet::from([cur.clone()]);
         while let Some(parent) = parent_of(&cur) {
-            if !on_page.contains(parent) || seen.contains(parent) {
+            if seen.contains(parent) {
                 break;
             }
             cur = parent.to_string();
@@ -222,6 +233,20 @@ mod tests {
             cand("l", "long-term", Some("m")),
         ]);
         assert_eq!(collapse_promoted_pairs(&ids(&["m", "s", "l"]), &f), ["l"]);
+    }
+
+    #[test]
+    fn an_unlabeled_chunk_in_its_parents_layer_keeps_its_slot() {
+        let f = found(vec![
+            cand("p", "short-term", None),
+            cand("c", "short-term", Some("p")),
+            cand("m", "mid-term", Some("p")),
+        ]);
+        assert_eq!(collapse_promoted_pairs(&ids(&["c", "p"]), &f), ["c", "p"]);
+        assert_eq!(
+            collapse_promoted_pairs(&ids(&["p", "c", "m"]), &f),
+            ["m", "c"]
+        );
     }
 
     #[test]
